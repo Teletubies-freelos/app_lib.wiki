@@ -3,122 +3,131 @@ erDiagram
     %% Entidades de productos
     CATEGORIES ||--|{ PRODUCTS : contains
     CATEGORIES {
-        string cat_codcategorie
-        string cat_nomcategorie
+        string categorie_code
+        string categorie_name
     }
 
     PRODUCTS ||--|{ ORDERS_DETAIL: contains
     PRODUCTS ||--|{ OFFERS: contains
     PRODUCTS ||--|{ INVENT_PRODUCTS: contains
     PRODUCTS {
-        string pro_codproduct
-        string pro_codcategorie
-        string pro_nomproduct
-        string pro_imgproduct
-        int pro_stock
-        int pro_active
-        decimal pro_price
-        decimal pro_desc
-        string pro_offer_status
-        date pro_fecha_ingreso
+        string product_code
+        string categorie_code
+        string product_name
+        string product_image
+        int product_stock
+        int product_active
+        decimal product_price
+        decimal product_discount
+        string product_offer_status
+        date product_admission_date
     }
 
     INVENT_PRODUCTS {
-        string invpro_codinvproduct
-        string invpro_codproduct
-        int invpro_cantdisp
-        int invpro_cantmin
-        int invpro_cantmax
-        datetime invpro_dateexpiration
+        string invent_product_code
+        string product_code
+        int invent_product_stock
+        int invent_product_stock_min
+        int invent_product_stock_max
+        datetime invent_product_expiration_date
     }
 
     ORDERS ||--|| ORDERS_DETAIL : contains
     ORDERS ||--|| INVOICE : contains
     ORDERS {
-        string ord_codorder
-        string ord_delivery_status
-        string ord_payment_status
-        string ord_delivery_type
-        string ord_delivery_provice
-        string ord_delivery_district
-        string ord_delivery_domicile
-        string ord_status
-        date ord_date_operation
-        int ord_quantity_products
+        string order_code
+        string order_delivery_status
+        string order_payment_status
+        string order_delivery_type
+        string order_delivery_provice
+        string order_delivery_district
+        string order_delivery_domicile
+        string order_status
+        date order_operation_date
+        int order_quantity_product
     }
 
     ORDERS_DETAIL{
-        string ord_codorder_detail
+        string order_detail_code
     }
 
     POINT_SALE ||--o{ ORDERS: places
     POINT_SALE {
-        string posa_cod_point_sale
-        string posa_nompointsale
+        string point_sale_code
+        string point_sale_name
     }
 
     ROLES ||--|{ ROLES_PERMISSIONS: contains
     ROLES ||--|{ USERS: have
     ROLES {
-        int rol_codrol
-        string rol_nomrol
+        int role_code
+        string role_name
     }
 
     PERMISSIONS ||--|{ ROLES_PERMISSIONS: contains
     PERMISSIONS {
-        int perm_codpermission
-        string perm_nompermission
+        int permission_code
+        string permission_name
     }
 
     ROLES_PERMISSIONS {
-        int rolperm_codrolpermission
+        int role_permission_code
     }
 
     USERS ||--|{ ORDERS : do
     USERS ||--|{ SESSIONS : do
     USERS {
-        string usr_numpersonnel
-        string usr_firstname
-        string usr_email
-        string usr_password
-        int usr_codrol
-        date usr_datecreation
-        date usr_dateupdate
+        string user_personnel
+        string user_firstname
+        string user_email
+        string user_password
+        int role_code
+        date user_creation_date
+        date user_update_date
     }
     
     SESSIONS {
-        string sess_codsession
-        string sess_token
-        date sess_datestart
-        date sess_dateend
+        string session_code
+        string session_token
+        date session_start_date
+        date session_end_date
     }
 
     INVOICE {
-        string inv_codinvoice
+        string invoice_code
     }
 
     INVOICE ||--|| INVOICE_DETAIL : have
     INVOICE_DETAIL {
-        string inv_codinvoice_detail
+        string invoice_detail_code
+    }
+
+    TICKET {
+        string ticket_code
+    }
+
+    TICKET ||--|| TICKET_DETAIL : have
+    TICKET_DETAIL {
+        string ticket_detail_code
     }
 
     OFFERS {
-        string off_codoffer
-        string off_codproduct
-        date off_datefrom
-        date off_dateto
+        string offer_code
+        string product_code
+        date offer_from_date
+        date offer_to_date
     }
     
     PROVINCES ||--|{ DISTRICTS: contains
     PROVINCES {
-        string prov_codprovince
-        string prov_nomprovince
+        string province_code
+        string province_name
     }
 
     DISTRICTS ||--|{ ORDERS: contains
     DISTRICTS {
-        string dist_coddistrict
-        string dist_codprovince
-        string dist_nomdistrinct
+        string district_code
+        string province_code
+        string distrinct_name
     }
 ```
